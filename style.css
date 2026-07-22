@@ -1,0 +1,318 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#1d1d1d;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+/* ========================= */
+/* PANEL */
+/* ========================= */
+
+.panel{
+
+    width:260px;
+
+    height:700px;
+
+    background:#ffffff;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-right:25px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+
+}
+
+.panel h1{
+
+    text-align:center;
+
+    color:#222;
+
+    margin-bottom:25px;
+
+}
+
+.card{
+
+    background:#f3f3f3;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.card h3{
+
+    margin-bottom:10px;
+
+}
+
+.card span{
+
+    font-size:35px;
+
+    font-weight:bold;
+
+    color:#0066ff;
+
+}
+
+.card p{
+
+    margin:8px 0;
+
+}
+
+/* ========================= */
+/* ZONA DEL JUEGO */
+/* ========================= */
+
+.game{
+
+    position:relative;
+
+}
+
+.road{
+
+    width:360px;
+
+    height:700px;
+
+    background:#4d4d4d;
+
+    border-left:8px solid white;
+
+    border-right:8px solid white;
+
+    overflow:hidden;
+
+    position:relative;
+
+    box-shadow:0 0 20px black;
+
+}
+
+/* Césped */
+
+.road::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120px;
+
+    width:120px;
+
+    height:100%;
+
+    background:#2ecc71;
+
+}
+
+.road::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-120px;
+
+    width:120px;
+
+    height:100%;
+
+    background:#2ecc71;
+
+}
+
+/* ========================= */
+/* LÍNEAS */
+/* ========================= */
+
+.line{
+
+    width:10px;
+
+    height:80px;
+
+    background:white;
+
+    position:absolute;
+
+    left:175px;
+
+    animation:moveRoad 1s linear infinite;
+
+}
+
+.l1{top:-80px;}
+.l2{top:20px;}
+.l3{top:120px;}
+.l4{top:220px;}
+.l5{top:320px;}
+.l6{top:420px;}
+.l7{top:520px;}
+.l8{top:620px;}
+
+@keyframes moveRoad{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(100px);
+
+    }
+
+}
+
+/* ========================= */
+/* CARRO DEL JUGADOR */
+/* ========================= */
+
+#player{
+
+    width:60px;
+
+    height:100px;
+
+    position:absolute;
+
+    left:150px;
+
+    bottom:20px;
+
+    border-radius:12px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='10' y='5' width='40' height='90' rx='8' fill='red'/%3E%3Crect x='15' y='20' width='30' height='20' fill='skyblue'/%3E%3Crect x='15' y='60' width='30' height='20' fill='skyblue'/%3E%3Ccircle cx='10' cy='25' r='5'/%3E%3Ccircle cx='50' cy='25' r='5'/%3E%3Ccircle cx='10' cy='75' r='5'/%3E%3Ccircle cx='50' cy='75' r='5'/%3E%3C/svg%3E");
+
+    background-size:cover;
+
+}
+
+/* ========================= */
+/* CARROS ENEMIGOS */
+/* ========================= */
+
+.enemy{
+
+    width:60px;
+
+    height:100px;
+
+    position:absolute;
+
+    border-radius:12px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='10' y='5' width='40' height='90' rx='8' fill='blue'/%3E%3Crect x='15' y='20' width='30' height='20' fill='skyblue'/%3E%3Crect x='15' y='60' width='30' height='20' fill='skyblue'/%3E%3Ccircle cx='10' cy='25' r='5'/%3E%3Ccircle cx='50' cy='25' r='5'/%3E%3Ccircle cx='10' cy='75' r='5'/%3E%3Ccircle cx='50' cy='75' r='5'/%3E%3C/svg%3E");
+
+    background-size:cover;
+
+}
+
+/* ========================= */
+/* PANTALLAS */
+/* ========================= */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.8);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    z-index:1000;
+
+}
+
+.overlay h1{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+}
+
+.overlay h2{
+
+    margin-bottom:30px;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+button{
+
+    padding:15px 40px;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#00b894;
+
+    color:white;
+
+}
+
+button:hover{
+
+    background:#00a383;
+
+}
